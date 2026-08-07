@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Qwick Gig — The Opening Door</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#EDE4CE;--ink:#0F0F0F;--pink:#FF2D8A;--lime:#C8FF6B;
+  --blue:#4A9EFF;--tang:#FF6B2C;--viol:#5B3DF5;--cyan:#12CFE8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--sand);color:var(--ink);
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  padding:44px 20px 90px;
+  background-image:
+    radial-gradient(circle at 20% 20%,rgba(0,0,0,.045) 1.2px,transparent 1.2px),
+    radial-gradient(circle at 80% 60%,rgba(0,0,0,.045) 1.2px,transparent 1.2px);
+  background-size:32px 32px;
+}
+.wrap{max-width:1000px;margin:0 auto}
+.kicker{
+  display:inline-block;background:var(--lime);border:2px solid var(--ink);
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+  letter-spacing:1.6px;text-transform:uppercase;padding:5px 12px;
+  transform:rotate(-1.4deg);margin-bottom:16px;
+}
+h1{font-family:'Archivo Black',sans-serif;text-transform:uppercase;
+  font-size:clamp(28px,4.6vw,50px);line-height:.96;letter-spacing:-1.5px;margin-bottom:12px}
+h1 em{font-style:normal;color:var(--pink)}
+.sub{font-size:15px;line-height:1.55;opacity:.72;max-width:560px;margin-bottom:14px}
+h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:18px;
+  letter-spacing:-.3px;margin:54px 0 6px;padding-top:20px;border-top:2px solid var(--ink)}
+h2 small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;
+  letter-spacing:1.3px;opacity:.55;margin-top:6px;text-transform:uppercase}
+
+/* ============================================================
+   THE MARK
+   circle  = the bowl of the Q / your hood
+   frame   = the doorway
+   door    = the panel, swings open (scaleX foreshortening)
+   tail    = the swung-open door, which IS the Q's tail
+   light   = opportunity spilling out of the open doorway
+   ============================================================ */
+svg.mark{ overflow:visible }
+svg.mark *{ transform-box:view-box }
+
+.ring{ fill:none; stroke:var(--stroke,#0F0F0F); stroke-width:5; }
+.frame{ fill:none; stroke:var(--stroke,#0F0F0F); stroke-width:5; stroke-linecap:round; }
+.tail{ fill:none; stroke:var(--accent,#FF2D8A); stroke-width:10; stroke-linecap:round; }
+.light{ fill:var(--door,#C8FF6B); }
+.door{ fill:var(--door,#C8FF6B); }
+.knob{ fill:var(--stroke,#0F0F0F); }
+
+/* hinge is the bottom of the right jamb: 68,84 */
+.doorGrp{ transform-origin:68px 84px; }
+.tailGrp{ transform-origin:68px 84px; }
+
+/* ---------- REST STATE (no animation): door open ---------- */
+.doorGrp{ transform:scaleX(.06); }
+.tailGrp{ transform:rotate(0deg); }
+.light{ opacity:1 }
+
+/* ---------- PLAY: the full sequence ---------- */
+.play .ring{
+  stroke-dasharray:245; stroke-dashoffset:245;
+  animation:drawIn .75s cubic-bezier(.4,0,.2,1) forwards;
+}
+.play .frame{
+  stroke-dasharray:118; stroke-dashoffset:118;
+  animation:drawIn .6s cubic-bezier(.4,0,.2,1) .5s forwards;
+}
+/* door starts closed (full width), then swings open */
+.play .doorGrp{
+  transform:scaleX(1);
+  animation:swingOpen .55s cubic-bezier(.5,0,.35,1) .95s forwards;
+}
+/* tail starts tucked vertical against the jamb, swings out to become the Q tail */
+.play .tailGrp{
+  transform:rotate(-65.2deg);
+  animation:swingTail .6s cubic-bezier(.34,1.32,.5,1) 1.15s forwards;
+}
+.play .tail{
+  stroke-dasharray:32; stroke-dashoffset:32;
+  animation:drawIn .5s ease-out 1.15s forwards;
+}
+.play .light{
+  opacity:0;
+  animation:glow .55s ease-out 1.3s forwards;
+}
+
+@keyframes drawIn{ to{ stroke-dashoffset:0 } }
+@keyframes swingOpen{ from{ transform:scaleX(1) } to{ transform:scaleX(.06) } }
+@keyframes swingTail{ from{ transform:rotate(-65.2deg) } to{ transform:rotate(0deg) } }
+@keyframes glow{ from{ opacity:0 } to{ opacity:1 } }
+
+/* ---------- HOVER: door breathes shut and re-opens ---------- */
+.live:hover .doorGrp{
+  animation:peek 1.1s cubic-bezier(.45,0,.35,1);
+}
+@keyframes peek{
+  0%{ transform:scaleX(.06) }
+  40%{ transform:scaleX(1) }
+  100%{ transform:scaleX(.06) }
+}
+.live:hover .tailGrp{ animation:tailNudge 1.1s cubic-bezier(.45,0,.35,1) }
+@keyframes tailNudge{
+  0%{ transform:rotate(0deg) }
+  40%{ transform:rotate(-65.2deg) }
+  100%{ transform:rotate(0deg) }
+}
+
+/* ---------- LOOP: for splash / loading ---------- */
+.loop .doorGrp{ animation:peek 2.6s cubic-bezier(.45,0,.35,1) infinite }
+.loop .tailGrp{ animation:tailNudge 2.6s cubic-bezier(.45,0,.35,1) infinite }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.hero{
+  display:flex;align-items:center;gap:30px;flex-wrap:wrap;
+  background:#fff;border:2.5px solid var(--ink);border-radius:18px;
+  box-shadow:7px 7px 0 var(--ink);padding:38px 40px;margin-top:24px;
+}
+.hero svg{width:150px;height:150px;flex-shrink:0;cursor:pointer}
+.heroTxt .wm{font-family:'Archivo Black',sans-serif;font-size:40px;letter-spacing:-1.4px;line-height:1}
+.heroTxt .tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.6px;
+  text-transform:uppercase;opacity:.55;margin-top:8px}
+.replay{
+  margin-top:16px;background:var(--pink);color:#fff;border:2px solid var(--ink);
+  border-radius:9px;padding:9px 16px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  cursor:pointer;box-shadow:3px 3px 0 var(--ink);
+}
+.replay:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.replay:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+/* story strip */
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:700px){.story{grid-template-columns:1fr}}
+.frameCard{
+  background:#fff;border:2px solid var(--ink);border-radius:14px;
+  box-shadow:4px 4px 0 var(--ink);padding:24px;text-align:center;
+}
+.frameCard svg{width:96px;height:96px}
+.frameCard .n{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;opacity:.5;margin-bottom:12px}
+.frameCard .d{font-family:'Archivo Black',sans-serif;font-size:12px;text-transform:uppercase;
+  letter-spacing:.3px;margin-top:12px}
+.frameCard .x{font-size:12.5px;opacity:.65;line-height:1.45;margin-top:5px}
+
+/* nav + dark */
+.rowGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+@media(max-width:700px){.rowGrid{grid-template-columns:1fr}}
+.lock{
+  display:flex;align-items:center;gap:13px;
+  border:2px solid var(--ink);border-radius:14px;padding:24px 26px;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.lock.lt{background:#fff}
+.lock.dk{background:var(--ink)}
+.lock svg{width:46px;height:46px;flex-shrink:0;cursor:pointer}
+.lock .wm{font-family:'Archivo Black',sans-serif;font-size:23px;letter-spacing:-.8px}
+.lock.dk .wm{color:var(--sand)}
+
+/* scale */
+.scale{
+  display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap;
+  background:#fff;border:2px solid var(--ink);border-radius:14px;
+  box-shadow:4px 4px 0 var(--ink);padding:28px;margin-top:24px;
+}
+.sz{text-align:center}
+.sz span{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.5;margin-top:9px}
+
+/* hoods */
+.hoods{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:24px}
+@media(max-width:800px){.hoods{grid-template-columns:repeat(3,1fr)}}
+.hood{background:#fff;border:2px solid var(--ink);border-radius:12px;
+  box-shadow:3px 3px 0 var(--ink);padding:18px 10px;text-align:center}
+.hood svg{width:54px;height:54px}
+.hood b{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  letter-spacing:.8px;text-transform:uppercase;margin-top:9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">◆ logo v2 · the opening door</div>
+  <h1>The Q <em>is</em> the door.</h1>
+  <p class="sub">The tail of the Q isn't decoration — it's the door swung open. Closed, it's just a letter. Open, it's an opportunity. That's the whole brand in one shape.</p>
+
+  <!-- ================= HERO ================= -->
+  <h2>01 · The mark<small>Click the logo or hit replay to watch the door open</small></h2>
+  <div class="hero">
+    <svg class="mark play live" id="heroMark" viewBox="0 0 120 120">
+      <circle class="ring" cx="54" cy="54" r="38"/>
+      <clipPath id="doorClip"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+      <g clip-path="url(#doorClip)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+      <g class="doorGrp">
+        <path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/>
+        <circle class="knob" cx="46" cy="68" r="2.6"/>
+      </g>
+      <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+      <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+    </svg>
+    <div class="heroTxt">
+      <div class="wm">Qwick Gig</div>
+      <div class="tag">built hood by hood</div>
+      <button class="replay" id="replay">↻ replay animation</button>
+    </div>
+  </div>
+
+  <!-- ================= STORY ================= -->
+  <h2>02 · Why it works<small>Three beats of the same line</small></h2>
+  <div class="story">
+    <div class="frameCard">
+      <div class="n">beat 01</div>
+      <svg class="mark" viewBox="0 0 120 120" style="--door:#C8FF6B">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <g class="doorGrp" style="transform:scaleX(1)">
+          <path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/>
+          <circle class="knob" cx="46" cy="68" r="2.6"/>
+        </g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp" style="transform:rotate(-65.2deg)"><path class="tail" d="M68 84 94 72"/></g>
+      </svg>
+      <div class="d">Closed</div>
+      <div class="x">A door in a circle. No tail — so it's not even a Q yet.</div>
+    </div>
+    <div class="frameCard">
+      <div class="n">beat 02</div>
+      <svg class="mark" viewBox="0 0 120 120">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="dc2"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#dc2)"><rect class="light" x="38" y="34" width="32" height="52" opacity=".55"/></g>
+        <g class="doorGrp" style="transform:scaleX(.5)">
+          <path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/>
+          <circle class="knob" cx="46" cy="68" r="2.6"/>
+        </g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp" style="transform:rotate(-32deg)"><path class="tail" d="M68 84 94 72"/></g>
+      </svg>
+      <div class="d">Opening</div>
+      <div class="x">The panel foreshortens as it swings. The tail starts to sweep out.</div>
+    </div>
+    <div class="frameCard">
+      <div class="n">beat 03</div>
+      <svg class="mark" viewBox="0 0 120 120">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="dc3"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#dc3)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/><circle class="knob" cx="46" cy="68" r="2.6"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg>
+      <div class="d">Open = Q</div>
+      <div class="x">Door fully open, and its swing <b>is</b> the Q's tail. Light spills out.</div>
+    </div>
+  </div>
+
+  <!-- ================= LOCKUPS ================= -->
+  <h2>03 · Lockups<small>Hover either mark — the door breathes shut and re-opens</small></h2>
+  <div class="rowGrid">
+    <div class="lock lt">
+      <svg class="mark live" viewBox="0 0 120 120">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="dcA"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#dcA)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/><circle class="knob" cx="46" cy="68" r="2.6"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg>
+      <span class="wm">Qwick Gig</span>
+    </div>
+    <div class="lock dk" style="--stroke:#EDE4CE">
+      <svg class="mark live" viewBox="0 0 120 120">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="dcB"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#dcB)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/><circle class="knob" cx="46" cy="68" r="2.6" style="fill:#0F0F0F"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg>
+      <span class="wm">Qwick Gig</span>
+    </div>
+  </div>
+
+  <!-- ================= SCALE ================= -->
+  <h2>04 · Scale<small>Full mark down to 24px, then the reduced favicon</small></h2>
+  <div class="scale">
+    <div class="sz">
+      <svg class="mark" viewBox="0 0 120 120" width="80" height="80">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="s1"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#s1)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg><span>80px</span>
+    </div>
+    <div class="sz">
+      <svg class="mark" viewBox="0 0 120 120" width="48" height="48">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="s2"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#s2)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg><span>48px nav</span>
+    </div>
+    <div class="sz">
+      <svg class="mark" viewBox="0 0 120 120" width="32" height="32">
+        <circle class="ring" cx="54" cy="54" r="38" style="stroke-width:6"/>
+        <clipPath id="s3"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#s3)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34" style="stroke-width:6"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72" style="stroke-width:11"/></g>
+      </svg><span>32px</span>
+    </div>
+    <div class="sz" style="border-left:2px dashed var(--ink);padding-left:30px">
+      <svg viewBox="0 0 120 120" width="24" height="24">
+        <path d="M38 88V50a16 16 0 0 1 32 0v38" fill="none" stroke="#0F0F0F" stroke-width="13" stroke-linecap="round"/>
+        <path d="M70 86 92 76" fill="none" stroke="#FF2D8A" stroke-width="13" stroke-linecap="round"/>
+      </svg><span>24px favicon</span>
+    </div>
+    <div class="sz">
+      <svg viewBox="0 0 120 120" width="16" height="16">
+        <path d="M38 88V50a16 16 0 0 1 32 0v38" fill="none" stroke="#0F0F0F" stroke-width="15" stroke-linecap="round"/>
+      </svg><span>16px</span>
+    </div>
+  </div>
+
+  <!-- ================= HOODS ================= -->
+  <h2>05 · Door colour per hood<small>Same silhouette everywhere — only the door changes</small></h2>
+  <div class="hoods">
+    <div class="hood">
+      <svg class="mark live" viewBox="0 0 120 120" style="--door:#C8FF6B">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="h1"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#h1)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg><b>Bengaluru</b>
+    </div>
+    <div class="hood">
+      <svg class="mark live" viewBox="0 0 120 120" style="--door:#FF6B2C">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="h2"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#h2)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg><b>Mumbai</b>
+    </div>
+    <div class="hood">
+      <svg class="mark live" viewBox="0 0 120 120" style="--door:#5B3DF5">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="h3"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#h3)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg><b>Delhi</b>
+    </div>
+    <div class="hood">
+      <svg class="mark live" viewBox="0 0 120 120" style="--door:#12CFE8">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="h4"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#h4)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg><b>Kolkata</b>
+    </div>
+    <div class="hood">
+      <svg class="mark live" viewBox="0 0 120 120" style="--door:#FF2D8A">
+        <circle class="ring" cx="54" cy="54" r="38"/>
+        <clipPath id="h5"><path d="M40 84V50a14 14 0 0 1 28 0v34Z"/></clipPath>
+        <g clip-path="url(#h5)"><rect class="light" x="38" y="34" width="32" height="52"/></g>
+        <g class="doorGrp"><path class="door" d="M40 84V50a14 14 0 0 1 28 0v34Z"/></g>
+        <path class="frame" d="M40 84V50a14 14 0 0 1 28 0v34"/>
+        <g class="tailGrp"><path class="tail" d="M68 84 94 72"/></g>
+      </svg><b>Pune</b>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const hero = document.getElementById('heroMark');
+function replay(){
+  hero.classList.remove('play');
+  void hero.offsetWidth;      // force reflow so the animation restarts
+  hero.classList.add('play');
+}
+document.getElementById('replay').addEventListener('click', replay);
+hero.addEventListener('click', replay);
+</script>
+</body>
+</html>
