@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EBE1CC;
+    --ink:#1B1B1B;
+    --blue:#5B6BF7;
+    --pink:#FB2E7C;
+    --white:#FFFDF8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#5a5a5a;padding:24px;display:flex;flex-direction:column;gap:24px;align-items:flex-start;
+       font-family:'Space Grotesk',sans-serif;color:var(--ink)}
+
+  /* every frame is EXACTLY 1200x630 */
+  .og{
+    width:1200px;height:630px;position:relative;overflow:hidden;
+    background:var(--paper);
+    background-image:
+      linear-gradient(rgba(27,27,27,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(27,27,27,.055) 1px,transparent 1px);
+    background-size:36px 36px;
+  }
+  .hard{box-shadow:11px 11px 0 var(--ink)}
+
+  /* ---------- shared lockup ---------- */
+  .lock{position:absolute;left:56px;top:42px;display:flex;align-items:center;gap:15px;z-index:6}
+  .lock .wm{font-family:'Archivo Black',sans-serif;font-size:31px;letter-spacing:-1.1px}
+  .mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;font-weight:700}
+  .site{font-family:'Archivo Black',sans-serif;font-size:28px;letter-spacing:-.9px}
+
+  /* ======================================================
+     A · THE BOX THAT ACCEPTS ANYTHING
+     ====================================================== */
+  #a1 .beta{
+    position:absolute;right:56px;top:46px;z-index:6;background:var(--white);
+    border:3px solid var(--ink);border-radius:999px;padding:8px 17px;
+    font-size:16px;letter-spacing:2.2px;transform:rotate(-1.4deg);
+    box-shadow:5px 5px 0 var(--ink);
+  }
+  #a1 .stage{position:absolute;left:76px;right:76px;top:132px}
+  #a1 .kick{font-size:16px;letter-spacing:3.4px;opacity:.5}
+  #a1 .field{
+    margin-top:14px;height:118px;background:var(--white);
+    border:4px solid var(--ink);border-radius:20px;
+    box-shadow:11px 11px 0 var(--ink);
+    display:flex;align-items:center;gap:20px;padding:0 26px 0 32px;
+  }
+  #a1 .ftxt{
+    flex:1;font-size:40px;font-weight:700;letter-spacing:-.8px;
+    white-space:nowrap;overflow:hidden;
+  }
+  #a1 .caret{width:7px;height:48px;background:var(--pink);flex-shrink:0}
+  #a1 .price{
+    flex-shrink:0;background:var(--blue);color:var(--white);
+    border:4px solid var(--ink);border-radius:14px;padding:9px 18px;
+    font-size:34px;font-weight:700;letter-spacing:-.5px;
+  }
+  #a1 .head{
+    margin-top:26px;font-family:'Archivo Black',sans-serif;font-size:46px;
+    letter-spacing:-1.9px;text-transform:lowercase;white-space:nowrap;
+  }
+  #a1 .head .sw{position:relative;display:inline-block}
+  #a1 .head .sw::after{
+    content:'';position:absolute;left:-6px;right:-8px;bottom:-9px;height:9px;
+    background:var(--pink);border-radius:9px;transform:rotate(-.8deg);
+  }
+  #a1 .chips{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 12px;max-width:1000px}
+  #a1 .chip{
+    background:var(--white);border:3px solid var(--ink);border-radius:999px;
+    padding:9px 16px;font-size:16px;letter-spacing:1.4px;
+  }
+  #a1 .chip.b{background:var(--blue);color:var(--white)}
+  #a1 .chip.p{background:var(--pink);color:var(--white)}
+  #a1 .foot{
+    position:absolute;left:76px;right:76px;bottom:40px;z-index:6;
+    display:flex;align-items:flex-end;justify-content:space-between;
+  }
+  #a1 .foot .terms{font-size:16px;letter-spacing:2px;opacity:.55}
+
+  /* ======================================================
+     B · A GIG JUST WALKED OUT OF THE Q
+     ====================================================== */
+  #a2 .dispatch{
+    position:absolute;left:56px;top:42px;z-index:8;display:flex;align-items:center;gap:11px;
+    font-size:16px;letter-spacing:2.6px;
+  }
+  #a2 .dispatch i{
+    width:13px;height:13px;border-radius:50%;background:var(--pink);
+    border:2.5px solid var(--ink);
+  }
+  #a2 .bigq{position:absolute;left:24px;top:122px;width:352px;height:400px;z-index:3}
+  #a2 .bigq svg{display:block;width:100%;height:100%}
+  #a2 .trail{position:absolute;inset:0;z-index:2;pointer-events:none}
+  #a2 .ticket{
+    position:absolute;left:430px;top:108px;width:700px;z-index:5;
+    background:var(--white);border:5px solid var(--ink);border-radius:26px;
+    box-shadow:15px 15px 0 var(--ink);transform:rotate(-1.5deg);
+    padding:34px 42px 34px 42px;
+  }
+  #a2 .trow{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  #a2 .live{
+    display:inline-flex;align-items:center;gap:9px;background:var(--pink);color:var(--white);
+    border:3px solid var(--ink);border-radius:999px;padding:7px 15px 7px 12px;
+    font-size:16px;letter-spacing:2.2px;box-shadow:4px 4px 0 var(--ink);
+  }
+  #a2 .live i{width:10px;height:10px;background:var(--white);border-radius:50%}
+  #a2 .where{font-size:16px;letter-spacing:1.9px;opacity:.5}
+  #a2 .ticket h2{
+    font-size:40px;font-weight:700;line-height:1.16;letter-spacing:-1.1px;
+    text-transform:lowercase;
+  }
+  #a2 .brow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:26px}
+  #a2 .amt{font-size:54px;font-weight:700;letter-spacing:-2px;line-height:1}
+  #a2 .cta{
+    background:var(--ink);color:var(--white);border-radius:9px;padding:13px 19px;
+    font-size:17px;letter-spacing:1.9px;box-shadow:6px 6px 0 var(--pink);
+  }
+  #a2 .hand{
+    position:absolute;left:404px;top:452px;width:430px;z-index:6;
+    font-family:'Caveat',cursive;font-weight:700;font-size:38px;line-height:1.06;
+    transform:rotate(-2deg);
+  }
+  #a2 .hand b{color:var(--pink);font-weight:700}
+  #a2 .fright{
+    position:absolute;right:56px;bottom:40px;z-index:6;text-align:right;
+  }
+  #a2 .fright .terms{font-size:15px;letter-spacing:1.9px;opacity:.55;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<!-- ============ finalized Qwick Gig mark, traced ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="qmark" viewBox="160 130 660 750">
+    <g stroke="#1B1B1B" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="470" cy="441" r="288" fill="#5B6BF7"/>
+      <path fill="#EBE1CC" d="M340 555 L340 350 A130 130 0 0 1 600 350 L600 555
+        C600 588 578 606 540 610 L420 618 C372 618 340 592 340 555 Z"/>
+      <path fill="#FB2E7C" d="M470 598 C540 566 620 540 700 542
+        C758 544 796 578 798 636 C800 700 766 782 700 828
+        C660 856 606 850 580 808 C560 776 562 730 536 686
+        C516 652 490 626 470 598 Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ A · THE BOX THAT ACCEPTS ANYTHING ============ -->
+<div class="og" id="a1">
+  <div class="lock chk" data-n="A:lockup">
+    <svg width="50" height="57"><use href="#qmark"/></svg>
+    <span class="wm">Qwick Gig</span>
+  </div>
+  <div class="beta mono chk" data-n="A:beta">beta &middot; bengaluru</div>
+
+  <div class="stage">
+    <div class="mono kick chk" data-n="A:kick">step one &middot; type literally anything</div>
+
+    <div class="field chk" data-n="A:field">
+      <span class="ftxt nowrapchk">sit in the passport queue for me</span>
+      <span class="caret"></span>
+      <span class="price">&#8377;300</span>
+    </div>
+
+    <div class="head chk nowrapchk" data-n="A:head">someone 2 streets away <span class="sw">does it.</span></div>
+
+    <div class="chips chk" data-n="A:chips">
+      <span class="chip mono">walk my dog at 7am</span>
+      <span class="chip mono">film 3 reels for me</span>
+      <span class="chip mono">assemble this chair</span>
+      <span class="chip mono b">sit for the plumber</span>
+      <span class="chip mono">carry 12 chairs up</span>
+      <span class="chip mono">drop this at courier</span>
+      <span class="chip mono p">+ literally anything</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="mono terms chk" data-n="A:terms">no categories &middot; no fixed rates &middot; &#8377;0 commission</div>
+    <div class="site chk" data-n="A:site">qwickgig.com</div>
+  </div>
+</div>
+
+<!-- ============ B · A GIG JUST WALKED OUT OF THE Q ============ -->
+<div class="og" id="a2">
+  <div class="mono dispatch chk" data-n="B:dispatch"><i></i> incoming gig &middot; dropped in this chat</div>
+
+  <svg class="trail" viewBox="0 0 1200 630" aria-hidden="true">
+    <path d="M322 470 C362 452 396 424 444 394" fill="none" stroke="#FB2E7C"
+          stroke-width="12" stroke-linecap="round"/>
+    <circle cx="474" cy="378" r="7" fill="#FB2E7C"/>
+  </svg>
+
+  <div class="bigq chk" data-n="B:mark"><svg><use href="#qmark"/></svg></div>
+
+  <article class="ticket chk" data-n="B:ticket">
+    <div class="trow">
+      <span class="live mono"><i></i> live now</span>
+      <span class="where mono">sector 2, hsr &middot; 4 min ago</span>
+    </div>
+    <h2>hold my spot at the sneaker<br>drop till i reach</h2>
+    <div class="brow">
+      <span class="amt">&#8377;250</span>
+      <span class="cta mono">i&rsquo;ll do it</span>
+    </div>
+  </article>
+
+  <div class="hand chk" data-n="B:hand">a gig just walked out<br>of the <b>Q.</b></div>
+
+  <div class="fright">
+    <div class="mono terms chk" data-n="B:terms">&#8377;0 commission &middot; paid direct</div>
+    <div class="site chk" data-n="B:site">qwickgig.com</div>
+  </div>
+</div>
+
+</body>
+</html>
