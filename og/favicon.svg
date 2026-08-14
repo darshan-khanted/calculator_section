@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="132 127 148 146" width="64" height="64" fill="none">
+  <title>Qwick Gig</title>
+  <circle cx="204" cy="199" r="60" stroke="#0F0F0F" stroke-width="15" stroke-linecap="round"/>
+  <path d="M184 238 V180 A20.5 20.5 0 0 1 225 180 V224" stroke="#0F0F0F" stroke-width="15" stroke-linecap="round"/>
+  <path d="M184 238 C185 248,193 254,203 251 C214 248,219 233,230 226 L250 222 C261 220,268 227,268 237 C268 249,259 259,247 260 C236 261,227 253,225 243" stroke="#FF2D8A" stroke-width="15" stroke-linecap="round"/>
+</svg>

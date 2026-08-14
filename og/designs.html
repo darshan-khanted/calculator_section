@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#EDE4CE; --sand2:#E5DAC0; --ink:#0F0F0F;
+    --pink:#FF2D8A; --lime:#C8FF6B; --blue:#5B5BF5; --cyan:#22D3EE;
+    --peach:#FFA97A; --green:#12833F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#666;font-family:'Space Grotesk',sans-serif;padding:20px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+
+  /* every card is EXACTLY 1200x630 */
+  .og{
+    width:1200px;height:630px;position:relative;overflow:hidden;
+    background:var(--sand);
+    background-image:
+      radial-gradient(circle at 20% 20%,rgba(0,0,0,.05) 1.4px,transparent 1.4px),
+      radial-gradient(circle at 80% 60%,rgba(0,0,0,.05) 1.4px,transparent 1.4px);
+    background-size:34px 34px;
+    display:flex;
+  }
+
+  /* ---- shared bits ---- */
+  .brand{
+    position:absolute;left:56px;top:44px;
+    display:flex;align-items:center;gap:14px;z-index:5;
+  }
+  .brand svg{width:46px;height:46px}
+  .brand .wm{font-family:'Archivo Black',sans-serif;font-size:30px;letter-spacing:-1px}
+  .url{
+    position:absolute;right:56px;bottom:42px;z-index:5;
+    font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;opacity:.5;
+  }
+  .pill{
+    display:inline-block;background:var(--lime);border:3px solid var(--ink);
+    font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;
+    letter-spacing:2.4px;text-transform:uppercase;padding:7px 15px;
+    transform:rotate(-1.5deg);
+  }
+  .hard{box-shadow:9px 9px 0 var(--ink)}
+
+  /* ============ 1 · TASK CARD ============ */
+  #d1{align-items:center;justify-content:center}
+  #d1 .stack{position:relative;width:820px}
+  #d1 .card{
+    background:#fff;border:4px solid var(--ink);border-radius:22px;padding:34px 38px;
+    box-shadow:12px 12px 0 var(--ink);
+  }
+  #d1 .card.ghost{position:absolute;inset:0;transform:rotate(-3.2deg) translate(-26px,16px);background:var(--cyan);z-index:0}
+  #d1 .card.main{position:relative;z-index:1;transform:rotate(1.1deg)}
+  #d1 .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+  #d1 .tag{
+    background:var(--lime);border:3px solid var(--ink);border-radius:30px;
+    font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;padding:6px 16px;
+  }
+  #d1 .amt{font-family:'Archivo Black',sans-serif;font-size:60px;letter-spacing:-2px;line-height:.9}
+  #d1 .task{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;line-height:1.14;margin-bottom:22px}
+  #d1 .loc{
+    font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:2.4px;
+    text-transform:uppercase;opacity:.55;
+  }
+  #d1 .kicker{position:absolute;left:0;top:-58px;z-index:2}
+
+  /* ============ 2 · GROUP CHAT ============ */
+  #d2{flex-direction:column;justify-content:center;padding:0 90px}
+  #d2 .bubbles{display:flex;flex-direction:column;gap:20px;width:100%;margin-top:10px}
+  #d2 .row{display:flex}
+  #d2 .row.r{justify-content:flex-end}
+  #d2 .b{
+    max-width:74%;border:4px solid var(--ink);border-radius:28px;
+    padding:20px 28px;font-size:34px;font-weight:600;line-height:1.26;
+    box-shadow:7px 7px 0 var(--ink);
+  }
+  #d2 .b.them{background:#fff;border-bottom-right-radius:8px}
+  #d2 .b.us{background:var(--blue);color:#fff;border-bottom-left-radius:8px}
+  #d2 .punch{
+    margin-top:26px;margin-bottom:34px;padding-right:290px;font-family:'Caveat',cursive;font-size:44px;font-weight:700;
+    text-align:right;color:var(--pink);
+  }
+
+  /* ============ 3 · BIG TYPE ============ */
+  #d3{flex-direction:column;justify-content:center;padding:0 76px}
+  #d3 h1{
+    font-family:'Archivo Black',sans-serif;font-size:112px;line-height:.9;
+    letter-spacing:-4.5px;text-transform:lowercase;
+  }
+  #d3 .hl{position:relative;display:inline-block;z-index:1}
+  #d3 .hl::before{
+    content:'';position:absolute;left:-14px;right:-18px;top:16%;bottom:11%;
+    background:var(--lime);z-index:-1;
+    border-radius:16px 22px 14px 20px;transform:rotate(-1.1deg);
+  }
+  #d3 .out{-webkit-text-stroke:4px var(--ink);color:transparent}
+  #d3 .sub{
+    margin-top:34px;font-size:36px;font-weight:600;line-height:1.34;max-width:930px;
+  }
+  #d3 .sub b{background:var(--ink);color:var(--lime);padding:2px 12px;border-radius:6px}
+
+  #d4 .url{left:56px;right:auto;bottom:38px}
+
+  /* ============ 4 · RECEIPT ============ */
+  #d4{align-items:center;justify-content:center;gap:56px;padding:0 76px}
+  #d4 .left{flex:1}
+  #d4 .left h2{
+    font-family:'Archivo Black',sans-serif;font-size:74px;line-height:.92;
+    letter-spacing:-3px;text-transform:lowercase;margin-bottom:24px;
+  }
+  #d4 .left h2 em{font-style:normal;color:var(--pink)}
+  #d4 .left p{font-size:30px;font-weight:500;line-height:1.36;opacity:.78}
+  #d4 .rc{
+    width:452px;flex-shrink:0;background:#fff;border:4px solid var(--ink);
+    border-radius:16px;padding:30px 32px;box-shadow:12px 12px 0 var(--ink);
+    transform:rotate(1.4deg);
+  }
+  #d4 .rc .h{
+    font-family:'JetBrains Mono',monospace;font-size:17px;letter-spacing:3px;
+    text-transform:uppercase;text-align:center;opacity:.55;margin-bottom:18px;
+  }
+  #d4 .rc .ln{
+    display:flex;align-items:baseline;gap:10px;
+    font-family:'JetBrains Mono',monospace;font-size:22px;padding:9px 0;
+  }
+  #d4 .rc .ln .d{flex:1;border-bottom:2.5px dotted rgba(0,0,0,.35);transform:translateY(-6px)}
+  #d4 .rc .ln .v{font-weight:700}
+  #d4 .rc hr{border:none;border-top:3px dashed rgba(0,0,0,.3);margin:14px 0}
+  #d4 .rc .tot{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:'Archivo Black',sans-serif;font-size:34px;letter-spacing:-1px;
+  }
+  #d4 .rc .tot span:last-child{color:var(--green)}
+
+  /* ============ 5 · UPI CREDIT ============ */
+  #d5{flex-direction:column;justify-content:center;padding:0 86px}
+  #d5 .lead{
+    font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:3px;
+    text-transform:uppercase;opacity:.55;margin-bottom:22px;
+  }
+  #d5 .tx{
+    display:flex;align-items:center;gap:24px;background:#fff;
+    border:4px solid var(--ink);border-radius:24px;padding:26px 32px;
+    box-shadow:11px 11px 0 var(--ink);margin-bottom:18px;
+  }
+  #d5 .tx.small{transform:scale(.9) translateX(-38px);opacity:.5;box-shadow:8px 8px 0 var(--ink)}
+  #d5 .av{
+    width:74px;height:74px;border-radius:50%;border:4px solid var(--ink);
+    background:var(--lime);display:grid;place-items:center;flex-shrink:0;
+    font-family:'Archivo Black',sans-serif;font-size:32px;
+  }
+  #d5 .mid{flex:1}
+  #d5 .mid .a{font-family:'Archivo Black',sans-serif;font-size:42px;letter-spacing:-1.4px;line-height:1}
+  #d5 .mid .w{
+    font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:1.4px;
+    opacity:.6;margin-top:7px;
+  }
+  #d5 .tick{font-size:38px;color:var(--green);font-weight:700}
+  #d5 .foot{
+    margin-top:22px;font-size:32px;font-weight:700;
+  }
+  #d5 .foot b{background:var(--lime);padding:3px 12px;border:3px solid var(--ink);border-radius:8px}
+
+  /* ============ 6 · WAITLIST COUNTER ============ */
+  #d6{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #d6 .n{
+    font-family:'Archivo Black',sans-serif;font-size:176px;line-height:.86;
+    letter-spacing:-8px;
+  }
+  #d6 .n .r{color:var(--pink)}
+  #d6 .cap{
+    font-family:'JetBrains Mono',monospace;font-size:26px;letter-spacing:5px;
+    text-transform:uppercase;opacity:.6;margin-top:8px;
+  }
+  #d6 .big{
+    font-family:'Archivo Black',sans-serif;font-size:56px;letter-spacing:-2px;
+    margin-top:30px;text-transform:lowercase;
+  }
+  #d6 .big em{font-style:normal;background:var(--lime);padding:0 12px;border:3px solid var(--ink);border-radius:8px}
+  #d6 .dots{
+    display:flex;gap:11px;margin-top:34px;
+  }
+  #d6 .dots i{
+    width:24px;height:24px;border-radius:50%;border:3px solid var(--ink);display:block;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 1 · TASK CARD (product in action) ============ -->
+<div class="og" id="d1">
+  <div class="brand">
+    <svg viewBox="132 127 148 146" fill="none" stroke="#0F0F0F" stroke-width="11" stroke-linecap="round">
+      <circle cx="204" cy="199" r="60"/>
+      <path d="M184 238 V180 A20.5 20.5 0 0 1 225 180 V224"/>
+      <path d="M184 238 C185 248,193 254,203 251 C214 248,219 233,230 226 L250 222 C261 220,268 227,268 237 C268 249,259 259,247 260 C236 261,227 253,225 243" stroke="#FF2D8A"/>
+    </svg>
+    <span class="wm">Qwick Gig</span>
+  </div>
+  <div class="stack">
+    <span class="pill kicker">real post · zero categories</span>
+    <div class="card ghost"></div>
+    <div class="card main">
+      <div class="top">
+        <span class="tag">easy money</span>
+        <span class="amt">₹250</span>
+      </div>
+      <div class="task">Hold my spot at the sneaker drop till I reach</div>
+      <div class="loc">sector 2, hsr · bengaluru · 4 min ago</div>
+    </div>
+  </div>
+  <div class="url">qwickgig.com</div>
+</div>
+
+<!-- ============ 2 · GROUP CHAT (native to where it's shared) ============ -->
+<div class="og" id="d2">
+  <div class="brand">
+    <svg viewBox="132 127 148 146" fill="none" stroke="#0F0F0F" stroke-width="11" stroke-linecap="round">
+      <circle cx="204" cy="199" r="60"/>
+      <path d="M184 238 V180 A20.5 20.5 0 0 1 225 180 V224"/>
+      <path d="M184 238 C185 248,193 254,203 251 C214 248,219 233,230 226 L250 222 C261 220,268 227,268 237 C268 249,259 259,247 260 C236 261,227 253,225 243" stroke="#FF2D8A"/>
+    </svg>
+    <span class="wm">Qwick Gig</span>
+  </div>
+  <div class="bubbles">
+    <div class="row r"><div class="b them">bro i forgot my laptop charger 💀 someone save me</div></div>
+    <div class="row"><div class="b us">post it. set ₹250. someone 2 streets away picks it up.</div></div>
+    <div class="row r"><div class="b them">wait people actually show up??</div></div>
+  </div>
+  <div class="punch">they already did.</div>
+  <div class="url">qwickgig.com</div>
+</div>
+
+<!-- ============ 3 · BIG TYPE ============ -->
+<div class="og" id="d3">
+  <div class="brand">
+    <svg viewBox="132 127 148 146" fill="none" stroke="#0F0F0F" stroke-width="11" stroke-linecap="round">
+      <circle cx="204" cy="199" r="60"/>
+      <path d="M184 238 V180 A20.5 20.5 0 0 1 225 180 V224"/>
+      <path d="M184 238 C185 248,193 254,203 251 C214 248,219 233,230 226 L250 222 C261 220,268 227,268 237 C268 249,259 259,247 260 C236 261,227 253,225 243" stroke="#FF2D8A"/>
+    </svg>
+    <span class="wm">Qwick Gig</span>
+  </div>
+  <h1>post literally<br><span class="hl">anything.</span><br><span class="out">get it done.</span></h1>
+  <div class="sub">by someone 2 streets away. no categories, no fixed rates, <b>₹0 commission</b>.</div>
+  <div class="url">qwickgig.com</div>
+</div>
+
+<!-- ============ 4 · RECEIPT ============ -->
+<div class="og" id="d4">
+  <div class="brand">
+    <svg viewBox="132 127 148 146" fill="none" stroke="#0F0F0F" stroke-width="11" stroke-linecap="round">
+      <circle cx="204" cy="199" r="60"/>
+      <path d="M184 238 V180 A20.5 20.5 0 0 1 225 180 V224"/>
+      <path d="M184 238 C185 248,193 254,203 251 C214 248,219 233,230 226 L250 222 C261 220,268 227,268 237 C268 249,259 259,247 260 C236 261,227 253,225 243" stroke="#FF2D8A"/>
+    </svg>
+    <span class="wm">Qwick Gig</span>
+  </div>
+  <div class="left">
+    <h2>we take<br><em>nothing.</em></h2>
+    <p>post a task, name your price, someone nearby does it. you pay them direct.</p>
+  </div>
+  <div class="rc">
+    <div class="h">how it be · receipt</div>
+    <div class="ln"><span>01 post the task</span><span class="d"></span><span class="v">free</span></div>
+    <div class="ln"><span>02 someone nearby bites</span><span class="d"></span><span class="v">free</span></div>
+    <div class="ln"><span>03 chat · agree a price</span><span class="d"></span><span class="v">free</span></div>
+    <div class="ln"><span>04 pay them direct</span><span class="d"></span><span class="v">free</span></div>
+    <hr>
+    <div class="ln"><span>middleman</span><span class="d"></span><span class="v">none</span></div>
+    <div class="ln"><span>categories</span><span class="d"></span><span class="v">0</span></div>
+    <hr>
+    <div class="tot"><span>our cut</span><span>₹0.00</span></div>
+  </div>
+  <div class="url">qwickgig.com</div>
+</div>
+
+<!-- ============ 5 · UPI CREDITS ============ -->
+<div class="og" id="d5">
+  <div class="brand">
+    <svg viewBox="132 127 148 146" fill="none" stroke="#0F0F0F" stroke-width="11" stroke-linecap="round">
+      <circle cx="204" cy="199" r="60"/>
+      <path d="M184 238 V180 A20.5 20.5 0 0 1 225 180 V224"/>
+      <path d="M184 238 C185 248,193 254,203 251 C214 248,219 233,230 226 L250 222 C261 220,268 227,268 237 C268 249,259 259,247 260 C236 261,227 253,225 243" stroke="#FF2D8A"/>
+    </svg>
+    <span class="wm">Qwick Gig</span>
+  </div>
+  <div class="lead">what a saturday looks like</div>
+  <div class="tx">
+    <div class="av">R</div>
+    <div class="mid">
+      <div class="a">₹450 received</div>
+      <div class="w">rohan m. · koramangala · held his spot in a queue</div>
+    </div>
+    <div class="tick"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#12833F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+  </div>
+  <div class="tx small">
+    <div class="av" style="background:var(--cyan)">P</div>
+    <div class="mid">
+      <div class="a">₹300 received</div>
+      <div class="w">priya s. · hsr · walked her dog</div>
+    </div>
+    <div class="tick"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#12833F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+  </div>
+  <div class="foot">straight to your UPI. <b>we take ₹0</b></div>
+  <div class="url">qwickgig.com</div>
+</div>
+
+<!-- ============ 6 · WAITLIST COUNTER ============ -->
+<div class="og" id="d6">
+  <div class="brand">
+    <svg viewBox="132 127 148 146" fill="none" stroke="#0F0F0F" stroke-width="11" stroke-linecap="round">
+      <circle cx="204" cy="199" r="60"/>
+      <path d="M184 238 V180 A20.5 20.5 0 0 1 225 180 V224"/>
+      <path d="M184 238 C185 248,193 254,203 251 C214 248,219 233,230 226 L250 222 C261 220,268 227,268 237 C268 249,259 259,247 260 C236 261,227 253,225 243" stroke="#FF2D8A"/>
+    </svg>
+    <span class="wm">Qwick Gig</span>
+  </div>
+  <div class="n"><span class="r">3,182</span></div>
+  <div class="cap">already in the queue</div>
+  <div class="big">your hood is <em>filling up</em></div>
+  <div class="dots">
+    <i style="background:var(--pink)"></i><i style="background:var(--lime)"></i>
+    <i style="background:var(--blue)"></i><i style="background:var(--cyan)"></i>
+    <i style="background:var(--peach)"></i><i style="background:#fff"></i>
+  </div>
+  <div class="url">qwickgig.com</div>
+</div>
+
+</body>
+</html>
