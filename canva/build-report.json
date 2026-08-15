@@ -1,0 +1,38 @@
+[
+  {
+    "name": "og-1200x630",
+    "w": 1200,
+    "h": 630,
+    "pink": "/projects/sandbox/canva/backgrounds/pattern-pink-og-1200x630.png",
+    "alpha": "/projects/sandbox/canva/backgrounds/pattern-alpha-og-1200x630.png",
+    "example": "/projects/sandbox/canva/previews/example-og-1200x630.png",
+    "pdf": "/projects/sandbox/canva/canva-pdf/og-1200x630.pdf"
+  },
+  {
+    "name": "instagram-post-1080x1080",
+    "w": 1080,
+    "h": 1080,
+    "pink": "/projects/sandbox/canva/backgrounds/pattern-pink-instagram-post-1080x1080.png",
+    "alpha": "/projects/sandbox/canva/backgrounds/pattern-alpha-instagram-post-1080x1080.png",
+    "example": "/projects/sandbox/canva/previews/example-instagram-post-1080x1080.png",
+    "pdf": "/projects/sandbox/canva/canva-pdf/instagram-post-1080x1080.pdf"
+  },
+  {
+    "name": "instagram-story-1080x1920",
+    "w": 1080,
+    "h": 1920,
+    "pink": "/projects/sandbox/canva/backgrounds/pattern-pink-instagram-story-1080x1920.png",
+    "alpha": "/projects/sandbox/canva/backgrounds/pattern-alpha-instagram-story-1080x1920.png",
+    "example": "/projects/sandbox/canva/previews/example-instagram-story-1080x1920.png",
+    "pdf": "/projects/sandbox/canva/canva-pdf/instagram-story-1080x1920.pdf"
+  },
+  {
+    "name": "x-post-1600x900",
+    "w": 1600,
+    "h": 900,
+    "pink": "/projects/sandbox/canva/backgrounds/pattern-pink-x-post-1600x900.png",
+    "alpha": "/projects/sandbox/canva/backgrounds/pattern-alpha-x-post-1600x900.png",
+    "example": "/projects/sandbox/canva/previews/example-x-post-1600x900.png",
+    "pdf": "/projects/sandbox/canva/canva-pdf/x-post-1600x900.pdf"
+  }
+]
